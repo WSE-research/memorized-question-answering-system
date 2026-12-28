@@ -91,6 +91,15 @@
             <artifactId>springdoc-openapi-starter-webmvc-ui</artifactId>
             <version>${springdoc.version}</version>
         </dependency>
+        <!-- swagger-ui 5.36 still pulls swagger-annotations 2.2.2, which wins
+             Maven mediation over springdoc 3.3's swagger-core 3.0.0 and then
+             fails with ClassNotFoundException for Webhook. Pin the annotations
+             springdoc 3.3 was built against. -->
+        <dependency>
+            <groupId>io.swagger.core.v3</groupId>
+            <artifactId>swagger-annotations</artifactId>
+            <version>3.0.0</version>
+        </dependency>
 
         <!-- https://mvnrepository.com/artifact/org.apache.logging.log4j/log4j-to-slf4j -->
         <dependency>
